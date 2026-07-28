@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme inline {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --color-plum: #6E5A73;
+  --color-plum-dark: #4A3A50;
+  --color-plum-deep: #2E1F35;
+  --color-mauve: #B89CB6;
+  --color-mauve-light: #D4BED2;
+  --color-mauve-pale: #EDE4EC;
+  --color-champagne: #D8C3A5;
+  --color-champagne-light: #EAD9C0;
+  --color-champagne-pale: #F5EDE0;
+  --color-ivory: #FAF7F2;
+  --color-mist: #F1ECE8;
+  --color-charcoal: #2E2A2F;
+  --color-charcoal-mid: #504850;
+  --color-charcoal-light: #8A7E8A;
+  --color-sage: #A8B7A2;
+  --color-sage-pale: #E8EDE6;
+  --color-border: #E2D8DE;
+  --color-border-soft: #EDE6EA;
+  --color-white: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: #2E1F35;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ── Animations ── */
+@keyframes fadeIn        { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp       { from { opacity: 0; transform: translateY(28px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes scaleIn       { from { opacity: 0; transform: scale(0.92) } to { opacity: 1; transform: scale(1) } }
+@keyframes breathe       { 0%,100% { transform: scale(1); opacity: 0.6 } 50% { transform: scale(1.06); opacity: 1 } }
+@keyframes floatPetal    { 0% { transform: translateY(0) rotate(0deg); opacity: 0 } 10% { opacity: 0.7 } 90% { opacity: 0.5 } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0 } }
+@keyframes twinkle       { 0%,100% { opacity: 0.2; transform: scale(0.8) } 50% { opacity: 1; transform: scale(1.2) } }
+@keyframes auraRipple    { 0% { transform: scale(0); opacity: 0.6 } 100% { transform: scale(4); opacity: 0 } }
+@keyframes orbiting      { 0% { transform: rotate(0deg) translateX(38px) rotate(0deg) } 100% { transform: rotate(360deg) translateX(38px) rotate(-360deg) } }
+@keyframes shimmer       { 0% { background-position: -200% center } 100% { background-position: 200% center } }
+@keyframes splashGrow    { from { width: 0 } to { width: 100% } }
+@keyframes gentleDrift   { 0%,100% { transform: translateX(0) translateY(0) } 33% { transform: translateX(6px) translateY(-4px) } 66% { transform: translateX(-4px) translateY(3px) } }
+@keyframes spin          { to { transform: rotate(360deg) } }
+
+.animate-fade-in  { animation: fadeIn 0.7s ease-out forwards; }
+.animate-slide-up { animation: slideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-scale-in { animation: scaleIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-breathe  { animation: breathe 4s ease-in-out infinite; }
+
+/* Glass morphism */
+.glass {
+  background: rgba(250, 247, 242, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.glass-dark {
+  background: rgba(46, 31, 53, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.glass-plum {
+  background: rgba(110, 90, 115, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(184, 156, 182, 0.3);
+}
+
+.card-shadow { box-shadow: 0 4px 24px rgba(46, 26, 53, 0.10), 0 1px 6px rgba(46, 26, 53, 0.06); }
+.card-shadow-lg { box-shadow: 0 12px 48px rgba(46, 26, 53, 0.18), 0 4px 12px rgba(46, 26, 53, 0.10); }
+
+.shimmer-text {
+  background: linear-gradient(90deg, #D8C3A5 0%, #FAF7F2 40%, #D8C3A5 60%, #B89CB6 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+.transition-soft { transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ── Card hover micro-interactions ── */
+.card-lift {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.card-lift:hover {
+  transform: translateY(-3px) scale(1.012);
+  box-shadow: 0 16px 48px rgba(110, 90, 115, 0.18), 0 4px 12px rgba(110, 90, 115, 0.10);
+}
+.card-lift:active {
+  transform: translateY(0px) scale(0.988);
+  box-shadow: 0 4px 16px rgba(110, 90, 115, 0.10);
+}
+
+/* ── Button glow hover ── */
+.btn-glow {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-glow:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 32px rgba(110, 90, 115, 0.35);
+}
+.btn-glow:active {
+  transform: scale(0.97);
+}
+
+/* ── Message appear animation ── */
+@keyframes msgFloat {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.msg-appear {
+  animation: msgFloat 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Newest message shimmer ── */
+@keyframes msgShimmer {
+  0%   { box-shadow: 0 6px 20px rgba(110,90,115,0.3); }
+  50%  { box-shadow: 0 8px 32px rgba(216,195,165,0.6), 0 2px 8px rgba(110,90,115,0.2); }
+  100% { box-shadow: 0 6px 20px rgba(110,90,115,0.3); }
+}
+.msg-shimmer {
+  animation: msgShimmer 1.5s ease-in-out;
+}
+
+/* ── DNA Ring breath ── */
+@keyframes dnaRingBreath {
+  0%, 100% { opacity: 0.75; r: 48; }
+  50%       { opacity: 1;    r: 50; }
+}
+@keyframes dnaRingBreath2 {
+  0%, 100% { opacity: 0.55; }
+  50%       { opacity: 0.85; }
+}
+
+/* ── Golden match light ── */
+@keyframes goldenFlood {
+  0%   { opacity: 0; }
+  20%  { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+.golden-flood {
+  animation: goldenFlood 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Seasonal summer ambient glow ── */
+.summer-glow {
+  background: radial-gradient(ellipse at 60% 20%, rgba(216,195,165,0.18) 0%, transparent 65%),
+              radial-gradient(ellipse at 20% 80%, rgba(184,156,182,0.12) 0%, transparent 60%);
+}
+
